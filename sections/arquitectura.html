@@ -1,0 +1,11 @@
+<section id="arquitectura">
+  <h2>2. Arquitectura Transformer</h2>
+  <p>Los modelos modernos se basan en la arquitectura Transformer Decoder-Only con atención multi-cabeza y feed-forward.</p>
+  <ul>
+    <li><strong>Embedding:</strong> Representación vectorial densa de tokens en espacio multidimensional.</li>
+    <li><strong>Self-Attention:</strong> Permite que cada token atienda a todos los demás mediante matrices Query (Q), Key (K) y Value (V).</li>
+    <li><strong>Positional Encoding (RoPE):</strong> Incrusta posiciones relativas rotacionales en los vectores.</li>
+    <li><strong>SwiGLU & RMSNorm:</strong> Capas de activación no lineal y normalización que estabilizan los gradientes.</li>
+    <li><strong>MoE & KV-Cache:</strong> Mixture of Experts para activación selectiva y memoria KV-Cache para acelerar la inferencia.</li>
+  </ul>
+</section>

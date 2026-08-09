@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual y Guía Interactiva Completa de Modelos de Lenguaje Grande (LLMs): Arquitectura Transformer, Prompts, RAG, Agentes MCP, Cuantización y Herramientas.">
+  <title>Manual y Guía Completa de LLM (Modelos de Lenguaje Grande)</title>
+
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="#introduccion" class="brand">
+        <div class="brand-icon">⚡</div>
+        <span class="brand-title">Manual LLM</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links-menu">
+          <li><a href="#introduccion" class="nav-link active">Introducción</a></li>
+          <li><a href="#ecosistema" class="nav-link">Modelos LLM</a></li>
+          <li><a href="#arquitectura" class="nav-link">Arquitectura</a></li>
+          <li><a href="#entrenamiento" class="nav-link">Entrenamiento & Prompts</a></li>
+          <li><a href="#usos" class="nav-link">Casos de Uso & RAG</a></li>
+          <li><a href="#mejores-practicas" class="nav-link">Mejores Prácticas</a></li>
+          <li><a href="#herramientas" class="nav-link">Herramientas & Quiz</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="btn-icon" title="Cambiar tema">☀️</button>
+        <button id="mobile-toggle" class="btn-icon mobile-toggle" title="Abrir menú" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Header Section -->
+  <section class="hero-header">
+    <div class="hero-badge">✨ Guía Técnica & Manual Interactivo 2026</div>
+    <h1 class="hero-title">Modelos de Lenguaje Grande (LLMs)</h1>
+    <p class="hero-subtitle">
+      Explora en profundidad la arquitectura Transformer, técnicas de Prompting, RAG, alineación RLHF/DPO, optimizaciones y herramientas interactivas.
+    </p>
+
+    <div class="search-box-container">
+      <span class="search-icon-inside">🔍</span>
+      <input type="text" id="global-search-input" class="search-input" placeholder="Buscar conceptos (ej. Self-Attention, RAG, RLHF, Tokens, Prompting)..." aria-label="Buscar en el manual">
+    </div>
+  </section>
+
+  <!-- 3. Main Content Container -->
+  <main class="main-container">
+
+    <!-- SECTION 1: INTRODUCCIÓN -->
+    <section id="introduccion" class="manual-section active">
+      <div class="section-header">
+        <h2>1. Introducción a los LLMs</h2>
+        <p>Fundamentos, evolución histórica y conceptos clave del procesamiento de lenguaje natural moderno.</p>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <h3 class="card-title"><span class="icon">🧠</span> ¿Qué es un LLM?</h3>
+          <p class="card-text">
+            Un <strong>Modelos de Lenguaje Grande (LLM)</strong> es una red neuronal autoregresiva entrenada sobre billones de palabras mediante aprendizaje autosupervisado. Su función matemática primaria es predecir la distribución de probabilidad de la siguiente palabra o token dado un contexto determinado.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Autoregresivo:</strong> Genera texto token a token en función del historial anterior.</li>
+            <li><strong>Escala Masiva:</strong> Desde 1B hasta más de 1T de parámetros ajustables.</li>
+            <li><strong>Comprensión Contextual:</strong> Captura matices de gramática, código, razonamiento y estilo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">⏳</span> Evolución de la IA Generativa</h3>
+          <p class="card-text">
+            La transición desde modelos estadísticos tradicionales hasta los Transformers modernos revolucionó la computación cognitiva.
+          </p>
+          <ul class="feature-list">
+            <li><strong>2013-2016:</strong> Word2Vec, LSTMs y RNNs (Limitados por gradiente desvaneciente y procesamiento secuencial no paralelizable).</li>
+            <li><strong>2017:</strong> Publicación de <em>"Attention Is All You Need"</em> de Google (Nacimiento del Transformer).</li>
+            <li><strong>2020-2024:</strong> Era GPT-3, GPT-4, Llama 3, Claude 3.5 y Gemini.</li>
+            <li><strong>2025-2026:</strong> Modelos con Razonamiento Nativo (DeepSeek-R1, OpenAI o3), Agentes Autónomos y Protocolo MCP.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">🔤</span> Conceptos Fundamentales</h3>
+          <p class="card-text">
+            Glosario clave para comprender la interacción y arquitectura interna:
+          </p>
+          <ul class="feature-list">
+            <li><strong>Token:</strong> Unidad mínima de texto procesada por el modelo (~4 caracteres en promedio).</li>
+            <li><strong>Ventana de Contexto:</strong> Límite de tokens que el modelo puede retener (ej. 128k a 2M de tokens).</li>
+            <li><strong>Embedding:</strong> Vector numérico denso en espacio multidimensional que representa el significado semántico.</li>
+            <li><strong>Temperatura:</strong> Parámetro que ajusta la suavidad del muestreo Softmax para modificar la creatividad.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ECOSISTEMA Y CATÁLOGO DE LLMS -->
+    <section id="ecosistema" class="manual-section">
+      <div class="section-header">
+        <h2>2. Ecosistema & Catálogo de LLMs Destacados</h2>
+        <p>Panorama técnico completo de los 11 modelos de lenguaje más influyentes, sus arquitecturas y capacidades clave.</p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-wrapper">
+        <div class="filter-buttons" id="llm-filters">
+          <button class="filter-btn active" data-filter="all">Todos (11)</button>
+          <button class="filter-btn" data-filter="api">Propietarios / API</button>
+          <button class="filter-btn" data-filter="open">Open Weights / Abiertos</button>
+          <button class="filter-btn" data-filter="reasoning">Razonamiento</button>
+          <button class="filter-btn" data-filter="slm">Compactos / SLM</button>
+          <button class="filter-btn" data-filter="enterprise">RAG & Empresa</button>
+        </div>
+      </div>
+
+      <!-- Grid of 11 LLM Cards -->
+      <div class="models-grid" id="models-grid-container">
+        <!-- 1. Claude -->
+        <div class="card model-card" data-category="api reasoning enterprise" data-brand="anthropic">
+          <div class="model-header">
+            <div class="model-brand-badge brand-anthropic">Anthropic</div>
+            <span class="model-access-tag tag-api">Propietario / API</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">✴️</span> Claude
+          </h3>
+          <p class="model-tagline">Razonamiento de alta precisión, generación de artifacts y máxima confiabilidad.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Claude 3.5 Sonnet, 3.5 Haiku, 3 Opus</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>200,000+ Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Ingeniería de Software, Análisis de Código, Razonamiento Matemático, Redacción Compleja</strong></div>
+          </div>
+          <p class="card-text">
+            Desarrollado por Anthropic centrándose en <em>Constitutional AI</em> y seguridad. Es reconocido como el modelo referente en generación de código, seguimiento de instrucciones estrictas y formateo de datos.
+          </p>
+          <div class="model-tags">
+            <span class="chip">Artifacts</span>
+            <span class="chip">Constitutional AI</span>
+            <span class="chip">Vision</span>
+            <span class="chip">Computer Use</span>
+          </div>
+        </div>
+
+        <!-- 2. OpenAI -->
+        <div class="card model-card" data-category="api reasoning" data-brand="openai">
+          <div class="model-header">
+            <div class="model-brand-badge brand-openai">OpenAI</div>
+            <span class="model-access-tag tag-api">Propietario / API</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">🟢</span> OpenAI (GPT-4o & o-Series)
+          </h3>
+          <p class="model-tagline">Multimodalidad nativa a tiempo real y modelos pioneros en razonamiento deductivo.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>GPT-4o, o1, o3, o3-mini, GPT-4o-mini</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>128,000 - 200,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Razonamiento Cadena de Pensamiento (CoT), Multimodalidad (Voz/Texto/Imagen), Structured Outputs</strong></div>
+          </div>
+          <p class="card-text">
+            Pionero de la era moderna de LLMs. La serie <em>o1/o3</em> introduce inferencia compute-scaling (pensamiento previo profundo antes de responder) resolviendo problemas de alta complejidad científica y matemática.
+          </p>
+          <div class="model-tags">
+            <span class="chip">Multimodal Nativo</span>
+            <span class="chip">Inference Scaling</span>
+            <span class="chip">Function Calling</span>
+            <span class="chip">Structured Outputs</span>
+          </div>
+        </div>
+
+        <!-- 3. Gemini -->
+        <div class="card model-card" data-category="api reasoning enterprise" data-brand="google">
+          <div class="model-header">
+            <div class="model-brand-badge brand-google">Google DeepMind</div>
+            <span class="model-access-tag tag-api">Propietario / API</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">✨</span> Gemini
+          </h3>
+          <p class="model-tagline">Multimodalidad nativa desde cero y ventanas de contexto masivas de millones de tokens.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Gemini 1.5 Pro, Gemini 2.0 Flash, Gemini 1.5 Flash</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>1,000,000 - 2,000,000+ Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Contexto Largo (Long-Context RAG), Audio/Video/Imagen Nativo, Google Search Grounding</strong></div>
+          </div>
+          <p class="card-text">
+            Construido por Google DeepMind como un modelo verdaderamente multimodal desde su arquitectura base. Capaz de analizar horas de video, repositorios completos o libros enteros en una sola llamada de inferencia.
+          </p>
+          <div class="model-tags">
+            <span class="chip">2M Context</span>
+            <span class="chip">Video/Audio Input</span>
+            <span class="chip">Google Search Grounding</span>
+            <span class="chip">Ultra-Fast Flash</span>
+          </div>
+        </div>
+
+        <!-- 4. Llama 4 / 3 -->
+        <div class="card model-card" data-category="open enterprise" data-brand="meta">
+          <div class="model-header">
+            <div class="model-brand-badge brand-meta">Meta AI</div>
+            <span class="model-access-tag tag-open">Open Weights / Código Abierto</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">♾️</span> Llama (Llama 4 / Llama 3)
+          </h3>
+          <p class="model-tagline">El estándar de la industria para modelos con pesos abiertos e infraestructura empresarial.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Llama 4, Llama 3.3 70B, Llama 3.1 405B, Llama 3.2 (Vision / 1B-3B)</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>128,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Fine-Tuning Privado, Despliegue en Infraestructura Propia, Inferencia Enterprise On-Premise</strong></div>
+          </div>
+          <p class="card-text">
+            La familia Llama de Meta transformó el ecosistema abierto al ofrecer rendimiento comparable a modelos propietarios comerciales. Permite adaptación total mediante LoRA, SFT y alineación segura con Llama Guard.
+          </p>
+          <div class="model-tags">
+            <span class="chip">Open Weights</span>
+            <span class="chip">405B Frontier</span>
+            <span class="chip">Fine-Tuning (LoRA)</span>
+            <span class="chip">Llama Guard</span>
+          </div>
+        </div>
+
+        <!-- 5. Qwen -->
+        <div class="card model-card" data-category="open reasoning" data-brand="qwen">
+          <div class="model-header">
+            <div class="model-brand-badge brand-qwen">Alibaba Cloud</div>
+            <span class="model-access-tag tag-open">Open Weights / Código Abierto</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">🔷</span> Qwen
+          </h3>
+          <p class="model-tagline">Potente familia open-source de alto rendimiento en matemáticas, programación y multilenguaje.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Qwen 2.5 (0.5B a 72B), Qwen 2.5-Coder, Qwen-Max, Qwen-VL</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>128,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Codificación Avanzada (Qwen-Coder), Razonamiento Matemático, Procesamiento Multilingüe (29+ idiomas)</strong></div>
+          </div>
+          <p class="card-text">
+            Desarrollado por Alibaba Cloud. Su variante Qwen 2.5-Coder es referente mundial en código abierto, superando a múltiples modelos propietarios en benchmarks de desarrollo de software como HumanEval y MBPP.
+          </p>
+          <div class="model-tags">
+            <span class="chip">Qwen-Coder</span>
+            <span class="chip">29+ Idiomas</span>
+            <span class="chip">Math & Logic</span>
+            <span class="chip">Open Weights</span>
+          </div>
+        </div>
+
+        <!-- 6. DeepSeek -->
+        <div class="card model-card" data-category="open reasoning" data-brand="deepseek">
+          <div class="model-header">
+            <div class="model-brand-badge brand-deepseek">DeepSeek AI</div>
+            <span class="model-access-tag tag-open">Open Weights / Código Abierto</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">🐋</span> DeepSeek
+          </h3>
+          <p class="model-tagline">Arquitectura MoE disruptiva, eficiencia técnica extrema y razonamiento abierto avanzado.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>DeepSeek-V3, DeepSeek-R1, DeepSeek-Coder-V2</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>128,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Razonamiento Transparente CoT (R1), MoE con Multi-head Latent Attention (MLA), Precisión FP8</strong></div>
+          </div>
+          <p class="card-text">
+            Innovación radical en eficiencia de cómputo. DeepSeek-R1 ofrece rendimiento de razonamiento equivalente a modelos de razonamiento comerciales manteniendo pesos abiertos y mostrando la cadena de pensamiento completa.
+          </p>
+          <div class="model-tags">
+            <span class="chip">DeepSeek-R1</span>
+            <span class="chip">MLA Architecture</span>
+            <span class="chip">Sparse MoE</span>
+            <span class="chip">Cost Disruptor</span>
+          </div>
+        </div>
+
+        <!-- 7. Mistral -->
+        <div class="card model-card" data-category="open slm" data-brand="mistral">
+          <div class="model-header">
+            <div class="model-brand-badge brand-mistral">Mistral AI</div>
+            <span class="model-access-tag tag-hybrid">Híbrido (Open / API)</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">🟧</span> Mistral
+          </h3>
+          <p class="model-tagline">Pioneros europeos en arquitecturas Mixture-of-Experts y eficiencia por parámetro.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Mistral Large 2, Mixtral 8x22B, Codestral, Pixtral 12B</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>32,000 - 128,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Inferencia Ultrarrápida, Sparse MoE (Mixtral), Código Dedicado (Codestral), Despliegue en Edge</strong></div>
+          </div>
+          <p class="card-text">
+            Compañía francesa referente en la IA europea. Popularizó las arquitecturas de mezcla de expertos dispersas (Sparse MoE) donde solo una fracción de parámetros se activa por token, maximizando la velocidad.
+          </p>
+          <div class="model-tags">
+            <span class="chip">Mixtral 8x22B</span>
+            <span class="chip">Codestral</span>
+            <span class="chip">Sparse MoE</span>
+            <span class="chip">European AI</span>
+          </div>
+        </div>
+
+        <!-- 8. Gemma 3 -->
+        <div class="card model-card" data-category="open slm" data-brand="gemma">
+          <div class="model-header">
+            <div class="model-brand-badge brand-gemma">Google (Open)</div>
+            <span class="model-access-tag tag-open">Open Weights / Código Abierto</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">💎</span> Gemma 3
+          </h3>
+          <p class="model-tagline">Modelos abiertos ligeros diseñados con la misma tecnología y componentes de Gemini.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Gemma 3, Gemma 2 (2B, 9B, 27B), CodeGemma, RecurrentGemma</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>8,192 - 128,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Ejecución en Hardware de Consumo, Dispositivos Móviles / Edge, Investigación Académica</strong></div>
+          </div>
+          <p class="card-text">
+            Construidos por Google sobre las investigaciones de Gemini. Destacan por su excepcional densidad de conocimientos por parámetro y su optimización para chips locales, GPUs portátiles y entornos de baja latencia.
+          </p>
+          <div class="model-tags">
+            <span class="chip">Gemini Tech</span>
+            <span class="chip">Edge AI</span>
+            <span class="chip">Local Execution</span>
+            <span class="chip">High Density</span>
+          </div>
+        </div>
+
+        <!-- 9. Cohere -->
+        <div class="card model-card" data-category="api enterprise" data-brand="cohere">
+          <div class="model-header">
+            <div class="model-brand-badge brand-cohere">Cohere</div>
+            <span class="model-access-tag tag-api">Propietario / API Enterprise</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">🪸</span> Cohere (Command R+)
+          </h3>
+          <p class="model-tagline">Diseñado específicamente para RAG empresarial, búsqueda multilingüe y uso de herramientas.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Command R+, Command R, Embed v3, Rerank 3.5</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>128,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>RAG con Citación Exacta, Multi-Step Tool Use, Embeddings de Alta Dimensión & Reranking</strong></div>
+          </div>
+          <p class="card-text">
+            Líder en soluciones corporativas. Sus modelos están optimizados para integrarse con bases de datos vectoriales, generar citas verificables de fuentes originales y realizar flujos de trabajo multi-herramienta sin alucinaciones.
+          </p>
+          <div class="model-tags">
+            <span class="chip">Enterprise RAG</span>
+            <span class="chip">Citations</span>
+            <span class="chip">Rerank 3</span>
+            <span class="chip">Multilingual Embeddings</span>
+          </div>
+        </div>
+
+        <!-- 10. Phi-4 -->
+        <div class="card model-card" data-category="open slm reasoning" data-brand="microsoft">
+          <div class="model-header">
+            <div class="model-brand-badge brand-microsoft">Microsoft</div>
+            <span class="model-access-tag tag-open">Open Weights / SLM</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">🟦</span> Phi-4
+          </h3>
+          <p class="model-tagline">Modelos de lenguaje pequeños (SLMs) entrenados con datos sintéticos altamente curados.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Phi-4 (14B), Phi-3.5 Mini (3.8B), Phi-3.5 Vision</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>128,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Razonamiento Complejo en Tamaños Reducidos (&lt;14B), Inferencia de Bajo Costo, Curaduría Synthetic Data</strong></div>
+          </div>
+          <p class="card-text">
+            Desarrollado por Microsoft Research introduciendo la filosofía <em>"Textbooks Are All You Need"</em>. Phi-4 demuestra que un modelo compacto entrenado con sintaxis y libros de texto de ultra alta calidad supera a modelos el triple de grandes.
+          </p>
+          <div class="model-tags">
+            <span class="chip">Small Language Model</span>
+            <span class="chip">Synthetic Data</span>
+            <span class="chip">Math & Logic</span>
+            <span class="chip">Edge Hardware</span>
+          </div>
+        </div>
+
+        <!-- 11. Amazon -->
+        <div class="card model-card" data-category="api enterprise" data-brand="amazon">
+          <div class="model-header">
+            <div class="model-brand-badge brand-amazon">Amazon Web Services</div>
+            <span class="model-access-tag tag-api">Propietario / Bedrock</span>
+          </div>
+          <h3 class="model-name">
+            <span class="model-logo-icon">🟧</span> Amazon Nova & Titan
+          </h3>
+          <p class="model-tagline">Generación de contenido de nivel empresarial e integración nativa con AWS Bedrock.</p>
+          <div class="model-specs">
+            <div class="spec-item"><span class="spec-label">Modelos Principales:</span> <strong>Amazon Nova Micro, Lite, Pro, Premier, Titan Text / Image</strong></div>
+            <div class="spec-item"><span class="spec-label">Ventana de Contexto:</span> <strong>128,000 - 300,000 Tokens</strong></div>
+            <div class="spec-item"><span class="spec-label">Especialidades:</span> <strong>Escalabilidad Serverless en AWS, Procesamiento Multimodal, Seguridad & Gobernanza Corporativa</strong></div>
+          </div>
+          <p class="card-text">
+            La familia de modelos desarrollada por Amazon para la nube AWS. Nova ofrece velocidad excepcional y bajo costo en tareas de producción masiva, respaldado por la gobernanza de datos y privacidad de AWS Bedrock.
+          </p>
+          <div class="model-tags">
+            <span class="chip">AWS Bedrock</span>
+            <span class="chip">Amazon Nova</span>
+            <span class="chip">Serverless AI</span>
+            <span class="chip">Enterprise Privacy</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Comparative Matrix Table -->
+      <div class="tool-container" style="margin-top: 2.5rem;">
+        <h3 class="card-title"><span class="icon">📊</span> Matriz Comparativa de LLMs (2026)</h3>
+        <p class="card-text">Comparativa rápida de especificaciones técnicas, modelo de acceso y fortalezas distintivas de los 11 modelos principales:</p>
+
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Familia / Proveedor</th>
+                <th>Acceso / Licencia</th>
+                <th>Ventana Contexto</th>
+                <th>Puntos Fortes Principal</th>
+                <th>Modelos Destacados</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude</strong> (Anthropic)</td>
+                <td><span class="badge badge-api">API / Propietario</span></td>
+                <td>200k+ tokens</td>
+                <td>Código de precisión, razonamiento, artifacts, seguimiento de instrucciones.</td>
+                <td>Claude 3.5 Sonnet / Haiku</td>
+              </tr>
+              <tr>
+                <td><strong>OpenAI</strong></td>
+                <td><span class="badge badge-api">API / Propietario</span></td>
+                <td>128k - 200k tokens</td>
+                <td>Razonamiento o1/o3 (Inference-time scaling), multimodalidad nativa, ecosistema.</td>
+                <td>GPT-4o, o1, o3-mini</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini</strong> (Google)</td>
+                <td><span class="badge badge-api">API / Propietario</span></td>
+                <td>1M - 2M+ tokens</td>
+                <td>Ventana de contexto masiva, video/audio nativo, integración Google Search.</td>
+                <td>Gemini 1.5 Pro, 2.0 Flash</td>
+              </tr>
+              <tr>
+                <td><strong>Llama</strong> (Meta)</td>
+                <td><span class="badge badge-open">Open Weights</span></td>
+                <td>128k tokens</td>
+                <td>Líder en pesos abiertos, fine-tuning corporativo, variante frontera 405B.</td>
+                <td>Llama 4, Llama 3.3 70B</td>
+              </tr>
+              <tr>
+                <td><strong>Qwen</strong> (Alibaba)</td>
+                <td><span class="badge badge-open">Open Weights</span></td>
+                <td>128k tokens</td>
+                <td>Programación líder (Qwen-Coder), matemáticas y soporte para 29+ idiomas.</td>
+                <td>Qwen 2.5 72B / Coder</td>
+              </tr>
+              <tr>
+                <td><strong>DeepSeek</strong></td>
+                <td><span class="badge badge-open">Open Weights</span></td>
+                <td>128k tokens</td>
+                <td>Razonamiento transparente CoT (R1), arquitectura MoE con MLA, costo irrisorio.</td>
+                <td>DeepSeek-V3, DeepSeek-R1</td>
+              </tr>
+              <tr>
+                <td><strong>Mistral</strong> (Mistral AI)</td>
+                <td><span class="badge badge-hybrid">Híbrido / Open</span></td>
+                <td>32k - 128k tokens</td>
+                <td>Arquitectura Sparse MoE (Mixtral), alta velocidad, IA europea independiente.</td>
+                <td>Mistral Large 2, Codestral</td>
+              </tr>
+              <tr>
+                <td><strong>Gemma 3</strong> (Google)</td>
+                <td><span class="badge badge-open">Open Weights</span></td>
+                <td>8k - 128k tokens</td>
+                <td>Modelos ligeros derivados de Gemini para ejecución local en GPUs de consumo.</td>
+                <td>Gemma 3, Gemma 2 (27B/9B)</td>
+              </tr>
+              <tr>
+                <td><strong>Cohere</strong></td>
+                <td><span class="badge badge-api">API Enterprise</span></td>
+                <td>128k tokens</td>
+                <td>RAG empresarial con citas verificables, embeddings multilingües y Reranker.</td>
+                <td>Command R+, Embed v3</td>
+              </tr>
+              <tr>
+                <td><strong>Phi-4</strong> (Microsoft)</td>
+                <td><span class="badge badge-open">Open / SLM</span></td>
+                <td>128k tokens</td>
+                <td>Small Language Models (&lt;14B) entrenados con sintaxis de datos sintéticos.</td>
+                <td>Phi-4 (14B), Phi-3.5</td>
+              </tr>
+              <tr>
+                <td><strong>Amazon Nova</strong> (AWS)</td>
+                <td><span class="badge badge-api">API Bedrock</span></td>
+                <td>128k - 300k tokens</td>
+                <td>Integración AWS Bedrock, costo-eficiencia masiva, procesamiento de video/documentos.</td>
+                <td>Nova Micro, Lite, Pro</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ARQUITECTURA -->
+    <section id="arquitectura" class="manual-section">
+      <div class="section-header">
+        <h2>3. Arquitectura Transformer</h2>
+        <p>Anatomía interna de los modelos: capas, Self-Attention, Feed-Forward y optimizaciones de memoria.</p>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <h3 class="card-title"><span class="icon">🔍</span> Mecanismo de Self-Attention</h3>
+          <p class="card-text">
+            Permite que cada token de la secuencia calcule relaciones directas con todos los demás tokens, utilizando proyecciones lineales de matrices de <strong>Query (Q)</strong>, <strong>Key (K)</strong> y <strong>Value (V)</strong>.
+          </p>
+          <div class="code-block">
+            <button class="copy-btn">Copiar</button>
+Attention(Q, K, V) = softmax( (Q * K^T) / sqrt(d_k) ) * V
+          </div>
+          <p class="card-text">
+            La división por <code>sqrt(d_k)</code> evita que las magnitudes crezcan en exceso, estabilizando los gradientes durante el entrenamiento.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">🧱</span> Bloques Constructivos</h3>
+          <p class="card-text">
+            Los modelos modernos utilizan arquitecturas <strong>Decoder-Only</strong> compuestas por:
+          </p>
+          <ul class="feature-list">
+            <li><strong>Positional Encoding (RoPE):</strong> Incrusta la posición relativa de cada palabra en el espacio de rotación.</li>
+            <li><strong>Multi-Head Attention (MHA / GQA):</strong> Múltiples cabezas de atención en paralelo (Grouped-Query Attention para ahorrar memoria).</li>
+            <li><strong>RMSNorm & Residual Connections:</strong> Estabilizan el flujo de información previniendo el colapso de gradientes.</li>
+            <li><strong>Feed-Forward SwiGLU:</strong> Redes de activación no lineal que procesan cada posición independientemente.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">⚡</span> Optimizaciones: MoE & KV-Cache</h3>
+          <p class="card-text">
+            Técnicas avanzadas para escalar la velocidad y eficiencia:
+          </p>
+          <ul class="feature-list">
+            <li><strong>Mixture of Experts (MoE):</strong> Utiliza redes de enrutamiento (gating) para activar solo un subconjunto de expertos por token (ej. DeepSeek, Mixtral).</li>
+            <li><strong>KV-Cache:</strong> Almacena en memoria RAM/VRAM las claves y valores calculados previamente para no recomputar tokens pasados durante la inferencia autoregresiva.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Conceptual Diagram Box -->
+      <div class="tool-container" style="margin-top:2rem;">
+        <h3 class="card-title"><span class="icon">📊</span> Diagrama del Flujo de Procesamiento en Inferencia</h3>
+        <p class="card-text">Pasa el cursor por cada bloque para entender la ruta del token:</p>
+        <div class="transformer-diagram">
+          <div class="diagram-node">
+            <span class="diagram-node-title">1. Tokenización & Embedding Input</span>
+            <span class="diagram-node-tag">Texto → IDs Vectoriales</span>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">2. RoPE & Masked Multi-Head Attention (GQA)</span>
+            <span class="diagram-node-tag">Cálculo Q, K, V + KV-Cache</span>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">3. RMSNorm & SwiGLU Feed-Forward (FFN / MoE)</span>
+            <span class="diagram-node-tag">Transformación no lineal</span>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">4. Capa Lineal LM Head & Muestreo Softmax</span>
+            <span class="diagram-node-tag">Predicción del Siguiente Token</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ENTRENAMIENTO Y PROMPTS -->
+    <section id="entrenamiento" class="manual-section">
+      <div class="section-header">
+        <h2>3. Entrenamiento, Alineación y Prompting</h2>
+        <p>Desde el corpus masivo de pre-entrenamiento hasta las mejores técnicas de diseño de prompts.</p>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <h3 class="card-title"><span class="icon">🚀</span> Fases del Entrenamiento</h3>
+          <p class="card-text">
+            Un LLM pasa por tres fases estrictas antes de ser publicado:
+          </p>
+          <ul class="feature-list">
+            <li><strong>1. Pre-entrenamiento (Pre-training):</strong> Exposición a petabytes de texto para aprender patrones del lenguaje (costoso en GPUs/TPUs).</li>
+            <li><strong>2. Fine-Tuning Supervisado (SFT):</strong> Entrenamiento con pares instrucción-respuesta de alta calidad.</li>
+            <li><strong>3. Alineación (RLHF / DPO):</strong> Aprendizaje por Refuerzo con Retroalimentación Humana u Optimización Directa de Preferencias para evitar toxicidad y alucinaciones.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">📐</span> Patrones de Prompting Avanzados</h3>
+          <p class="card-text">
+            Estrategias para obtener salidas óptimas de cualquier modelo:
+          </p>
+          <ul class="feature-list">
+            <li><strong>Zero-Shot:</strong> Pedir una tarea sin ejemplos previa.</li>
+            <li><strong>Few-Shot:</strong> Incluir 2 a 5 ejemplos demostrativos del formato esperado.</li>
+            <li><strong>Chain-of-Thought (CoT):</strong> Forzar al modelo a razona paso a paso antes de emitir la conclusión (<em>"Pensamos paso a paso:"</em>).</li>
+            <li><strong>Structured Outputs:</strong> Exigir esquemas validados en formato JSON Schema.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">💻</span> Ejemplo de Prompt Estructurado</h3>
+          <div class="code-block">
+            <button class="copy-btn">Copiar</button>
+[SYSTEM ROLE]: Eres un auditor Senior de ciberseguridad.
+[TAREA]: Analiza el siguiente fragmento de código Python en busca de vulnerabilidades de SQL Injection.
+
+[RESTRICCIONES]:
+- Responde estrictamente en formato JSON validado.
+- Si no hay fallas, asigna severity: "NONE".
+
+[CÓDIGO]:
+query = f"SELECT * FROM users WHERE username = '{user_input}'"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CASOS DE USO Y RAG -->
+    <section id="usos" class="manual-section">
+      <div class="section-header">
+        <h2>4. Casos de Uso, RAG y Agentes</h2>
+        <p>Patrones de arquitectura de software para integrar LLMs en producción.</p>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <h3 class="card-title"><span class="icon">📚</span> RAG (Retrieval-Augmented Generation)</h3>
+          <p class="card-text">
+            Conecta el LLM a bases de datos de conocimiento externas para mitigar alucinaciones y mantener la información actualizada.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Chunking:</strong> División de documentos en fragmentos con superposición (overlap).</li>
+            <li><strong>Vector Store:</strong> Indexación de vectores en bases de datos como Pinecone, Qdrant, ChromaDB o Pgvector.</li>
+            <li><strong>Retrieval:</strong> Búsqueda por similitud de coseno para inyectar contexto relevante en el prompt final.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">🤖</span> Agentes Autónomos & Tool Calling</h3>
+          <p class="card-text">
+            Los agentes no solo generan texto, sino que ejecutan acciones del mundo real mediante llamadas a funciones (Function Calling / MCP).
+          </p>
+          <ul class="feature-list">
+            <li><strong>Loop ReAct (Reason + Act):</strong> El agente evalúa su estado, selecciona una herramienta (ej. buscar en Google, ejecutar Python), y analiza el resultado.</li>
+            <li><strong>Protocolo MCP (Model Context Protocol):</strong> Estándar abierto para conectar LLMs de forma segura a repositorios, terminales y APIs.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">🎯</span> Dominios de Aplicación Principal</h3>
+          <ul class="feature-list">
+            <li><strong>Asistentes de Código:</strong> Autocompletado, refactorización y depuración automatizada.</li>
+            <li><strong>Análisis y Resumen Documental:</strong> Extracción masiva de entidades en contratos y leyes.</li>
+            <li><strong>Visión & Multimodalidad:</strong> Procesamiento combinado de imágenes, voz y diagramas técnicos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MEJORES PRÁCTICAS Y EVALUACIÓN -->
+    <section id="mejores-practicas" class="manual-section">
+      <div class="section-header">
+        <h2>5. Mejores Prácticas, Seguridad y Evaluación</h2>
+        <p>Lineamientos para garantizar robustez, privacidad y eficiencia de costos.</p>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <h3 class="card-title"><span class="icon">🛡️</span> Seguridad y Prompt Injection</h3>
+          <p class="card-text">
+            Protección frente a intentos de bypass y fuga de datos sensibles:
+          </p>
+          <ul class="feature-list">
+            <li><strong>Prompt Injection Directo/Indirecto:</strong> Filtrado de entradas de usuario que intentan anular el System Prompt.</li>
+            <li><strong>Guardrails:</strong> Implementación de capas defensivas (Llama Guard, NeMo Guardrails) para filtrar salidas inapropiadas.</li>
+            <li><strong>Data Sanitization:</strong> Eliminar credenciales, nombres y datos PII antes de enviar peticiones a APIs externas.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">⚖️</span> Evaluación de Modelos (LLM Evaluation)</h3>
+          <p class="card-text">
+            Métodos para medir la precisión y confiabilidad:
+          </p>
+          <ul class="feature-list">
+            <li><strong>LLM-as-a-Judge:</strong> Utilizar un modelo superior (ej. GPT-4o) para calificar la calidad de las respuestas del modelo evaluado.</li>
+            <li><strong>Benchmarks Públicos:</strong> MMLU (Conocimiento general), GSM8K (Matemáticas), HumanEval (Código Python).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="icon">📦</span> Cuantización y Ejecución Local</h3>
+          <p class="card-text">
+            Formatos para reducir el tamaño de los modelos y ejecutarlos en GPUs/CPUs locales con herramientas como Ollama o LM Studio:
+          </p>
+          <ul class="feature-list">
+            <li><strong>GGUF:</strong> Formato optimizado para ejecución en CPU/GPU mixta.</li>
+            <li><strong>AWQ / EXL2:</strong> Cuantización acelerada para inferencia de altísima velocidad en tarjetas VRAM.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: HERRAMIENTAS INTERACTIVAS & QUIZ -->
+    <section id="herramientas" class="manual-section">
+      <div class="section-header">
+        <h2>6. Herramientas Interactivas & Quiz</h2>
+        <p>Pon a prueba tus conocimientos y experimenta con calculadoras y creadores de prompts.</p>
+      </div>
+
+      <!-- Tool 1: Token & API Cost Calculator -->
+      <div class="tool-container">
+        <h3 class="card-title"><span class="icon">🧮</span> Calculadora de Tokens & Estimador de Costos</h3>
+        <p class="card-text">Introduce un texto o prompt para calcular de forma aproximada los tokens e inferir el costo por petición en diferentes modelos de API.</p>
+
+        <div class="tool-grid">
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="calc-model">Modelo de Lenguaje:</label>
+              <select id="calc-model" class="form-control">
+                <option value="gpt-4o">OpenAI GPT-4o ($2.50 / $10.00)</option>
+                <option value="o3-mini">OpenAI o3-mini ($1.10 / $4.40)</option>
+                <option value="claude-sonnet">Anthropic Claude 3.5 Sonnet ($3.00 / $15.00)</option>
+                <option value="gemini-2-flash">Google Gemini 2.0 Flash ($0.10 / $0.40)</option>
+                <option value="gemini-pro">Google Gemini 1.5 Pro ($1.25 / $5.00)</option>
+                <option value="deepseek-r1">DeepSeek R1 / V3 ($0.14 / $0.55)</option>
+                <option value="qwen-coder">Alibaba Qwen 2.5 Coder 32B ($0.20 / $0.60)</option>
+                <option value="llama-3-70b">Meta Llama 3.3 70B (Hosted) ($0.60 / $0.80)</option>
+                <option value="mistral-large">Mistral Large 2 ($2.00 / $6.00)</option>
+                <option value="phi-4">Microsoft Phi-4 (Hosted) ($0.15 / $0.30)</option>
+                <option value="cohere-command">Cohere Command R+ ($2.50 / $10.00)</option>
+                <option value="amazon-nova">Amazon Nova Pro ($0.80 / $3.20)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calc-text">Texto o Prompt de Ejemplo:</label>
+              <textarea id="calc-text" class="form-control" placeholder="Escribe o pega tu texto aquí para contar tokens y estimar el precio de inferencia..."></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:1.25rem;">
+            <div class="metric-box">
+              <div class="metric-value" id="calc-tokens">0</div>
+              <div class="metric-label">Tokens Estimados (Input)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value" id="calc-cost">$0.00000</div>
+              <div class="metric-label">Costo Estimado Petición (USD)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 2: Prompt Engineering Lab -->
+      <div class="tool-container">
+        <h3 class="card-title"><span class="icon">🧪</span> Prompt Engineering Lab (Generador Estructurado)</h3>
+        <p class="card-text">Diseña prompts profesionales combinando rol, contexto, restricciones y formato de salida.</p>
+
+        <div class="tool-grid">
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="prompt-role">Rol del Sistema (System Role):</label>
+              <input type="text" id="prompt-role" class="form-control" value="Ingeniero Principal de Software y Desarrollador Full-Stack">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prompt-task">Tarea Principal (Objective):</label>
+              <input type="text" id="prompt-task" class="form-control" value="Revisar este módulo de código en busca de posibles Memory Leaks">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prompt-context">Contexto y Restricciones:</label>
+              <input type="text" id="prompt-context" class="form-control" value="Sé directo, no incluyas explicaciones obvias y provee refactorizaciones limpias.">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prompt-format">Formato de Salida:</label>
+              <input type="text" id="prompt-format" class="form-control" value="Bloque Markdown de código refactorizado con puntos clave de mejora">
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label">Vista Previa del Prompt Estructurado:</label>
+            <div class="code-block" style="min-height:220px;">
+              <button id="prompt-copy-btn" class="copy-btn">Copiar Prompt</button>
+              <pre id="prompt-preview" style="white-space:pre-wrap; margin:0; font-family:var(--font-code);"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 3: Interactive LLM Quiz -->
+      <div class="tool-container">
+        <h3 class="card-title"><span class="icon">❓</span> Quiz de Evaluación de Conocimientos sobre LLMs</h3>
+        <p class="card-text">Responde a las siguientes 5 preguntas interactivas para validar tu comprensión técnica:</p>
+
+        <div id="quiz-questions-container"></div>
+        <div id="quiz-score-box"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 4. Global Search Modal -->
+  <div id="search-modal" class="search-modal">
+    <div class="search-modal-content">
+      <div class="search-modal-header">
+        <h3 style="margin:0; font-size:1.1rem; color:var(--text-primary);">Resultados de Búsqueda</h3>
+        <button id="search-close-btn" class="btn-icon" style="width:32px; height:32px;">✕</button>
+      </div>
+      <div id="search-results-container" class="search-modal-results">
+        <p class="card-text">Escribe en la barra de búsqueda superior para filtrar temas...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Back to Top Button -->
+  <button id="back-to-top-btn" class="btn-icon back-to-top" title="Volver arriba" aria-label="Volver arriba">↑</button>
+
+  <!-- 6. Footer -->
+  <footer class="footer">
+    <div class="nav-container" style="flex-direction:column; align-items:center;">
+      <ul class="footer-links">
+        <li><a href="#introduccion">Introducción</a></li>
+        <li><a href="#ecosistema">Modelos LLM</a></li>
+        <li><a href="#arquitectura">Arquitectura</a></li>
+        <li><a href="#entrenamiento">Entrenamiento</a></li>
+        <li><a href="#usos">Casos de Uso</a></li>
+        <li><a href="#mejores-practicas">Mejores Prácticas</a></li>
+        <li><a href="#herramientas">Herramientas & Quiz</a></li>
+      </ul>
+      <p>© 2026 Manual de LLM — Desarrollado para el Portafolio Codex</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
