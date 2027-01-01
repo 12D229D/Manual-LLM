@@ -1,5 +1,24 @@
-# Plan del proyecto Manual de LLM
+﻿# Plan del proyecto Manual de LLM
 
+## 🏗️ Arquitectura
+
+- **Patrón**: SPA monolítica vanilla con enrutamiento por hash (`#sección`).
+
+```text
+Manual-LLM/
+├── index.html             # SPA completa con navegación interactiva
+├── style.css              # Tema oscuro premium (Inter + Fira Code)
+├── script.js              # Router hash, búsqueda, calculadora, quiz, tabs
+└── plan.md
+```
+
+## 🧠 Paradigma de Programación
+
+- **Imperativo/Procedimental + Event-Driven**
+- La navegación SPA, búsqueda y herramientas interactivas (Calculadora de Tokens, Prompt Lab, Quiz) se implementan de forma **imperativa** con funciones que manipulan el DOM.
+- Toda la interacción del usuario es **event-driven** (hash change, click, input, keydown).
+
+## Tareas
 - [x] Crear estructura de carpetas
 - [x] Implementar SPA en index.html con navegación interactiva sin iframe
 - [x] Diseñar sistema de estilos responsivo con tema oscuro/claro y glassmorphism (style.css)
@@ -31,4 +50,31 @@
 - Implementación de motor de búsqueda global en cliente (`script.js`).
 - Incorporación de 3 herramientas interactivas complejas (Calculadora, Generator de Prompts, Quiz).
 - Adición de hoja de estilos de impresión `@media print` para exportación directa a PDF.
+
+## 🕒 Versionado, Fechas e Historial del Proyecto
+- **Versión Actual del Proyecto (SemVer)**: `v1.1.0`
+- **Fecha de Inicio / Creación**: `2026-07-28`
+- **Última Actualización**: `2026-10-17`
+- **Estado del Ciclo de Vida**: ✅ Completado y Desplegado en Producción
+- **Versiones de Software / Stack**: HTML5 Semántico + CSS3 (Variables HSL) + JavaScript ES2024+ (ES Modules) + SQLite 3.45+ (`schema.sql`) *(ver [`VERSIONING.md`](../docs/guides/VERSIONING.md) y [`TECH_STACK.md`](../docs/ops-infra/TECH_STACK.md))*
+
+## 🌐 Propósito de Visibilidad y Destino Remoto (Recomendación Estratégica)
+- **Nivel de Visibilidad Recomendado**: `Público (Open Source / Portafolio)`
+- **Plataforma Remota Recomendada**: `GitHub` (`12D229D`)
+- **Plataforma de Despliegue CI/CD Sugerida**: `GitHub Pages / Cloudflare Pages`
+- **Justificación de Recursos**: Proyecto interactivo de vitrina, manual técnico HTML5, simulador o videojuego web; aprovecha el hosting gratuito de GitHub Pages y los minutos ilimitados de GitHub Actions en repositorios públicos (< 1 GB).
+
+## Estado actual
+
+🟢 **Completado** — 18 tareas completadas, 0 pendientes (sincronizado en auditoría 2026-10-03).
+
+## 🕒 Versionado, Fechas e Historial del Proyecto
+- **Versión Actual del Proyecto (SemVer)**: `v1.1.1`
+- **Última Actualización**: `2027-01-01`
+
+## 📜 Historial de Cambios
+| Fecha | Versión | Hito / Detalle Histórico |
+|---|---|---|
+| 2027-01-01 | v1.1.1 | Cambio de marca Codex → Future Systems |
+
 
